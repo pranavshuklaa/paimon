@@ -1,0 +1,14 @@
+
+name: Manual Java Tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-connectors:
+    uses: ./.github/workflows/ci-java.yml
+    with:
+      matrix: '{"include":[{"name":"Flink 1 Connectors - JDK 8","suite":"flink1-connectors","java":8,"scala":"2.12","timeout":45}]}'
